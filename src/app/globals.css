@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1deg);
+  }
+}
+
+@keyframes santaWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes santaHatBob {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-2px);
+  }
+}
+
+@keyframes santaBlink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes fireflyFloat {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(0.9);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(8px, -14px) scale(1.2);
+    opacity: 0.95;
+  }
+}
+
+@keyframes sleighTravel {
+  0% {
+    transform: translateX(-18px) translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(18px) translateY(-6px) rotate(2deg);
+  }
+  100% {
+    transform: translateX(-18px) translateY(0px) rotate(-2deg);
+  }
+}
+
+@keyframes postcardArrive {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95) rotate(-1deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.01) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes stampPop {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-18deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes centerFocusIn {
+  0% {
+    opacity: 0.65;
+    transform: translateY(12px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes panelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.animate-float-bob {
+  animation: floatBob 3.6s ease-in-out infinite;
+}
+
+.animate-santa-wave {
+  transform-box: fill-box;
+  transform-origin: 20% 80%;
+  animation: santaWave 2.2s ease-in-out infinite;
+}
+
+.animate-santa-hat {
+  transform-box: fill-box;
+  transform-origin: 35% 85%;
+  animation: santaHatBob 2.8s ease-in-out infinite;
+}
+
+.animate-santa-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santaBlink 4.5s ease-in-out infinite;
+}
+
+.animate-firefly {
+  animation: fireflyFloat 5.2s ease-in-out infinite;
+}
+
+.animate-sleigh {
+  animation: sleighTravel 2.2s ease-in-out infinite;
+}
+
+.animate-postcard {
+  animation: postcardArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stamp {
+  animation: stampPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-center-focus {
+  animation: centerFocusIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-panel-enter {
+  animation: panelEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.postal-airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #38bdf8 0px,
+    #38bdf8 12px,
+    #ffffff 12px,
+    #ffffff 22px,
+    #dc2626 22px,
+    #dc2626 34px,
+    #ffffff 34px,
+    #ffffff 44px,
+    #15803d 44px,
+    #15803d 56px,
+    #ffffff 56px,
+    #ffffff 66px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-float-bob,
+  .animate-santa-wave,
+  .animate-santa-hat,
+  .animate-santa-blink,
+  .animate-firefly,
+  .animate-sleigh,
+  .animate-postcard,
+  .animate-stamp,
+  .animate-center-focus,
+  .animate-panel-enter {
+    animation: none !important;
+  }
+}
